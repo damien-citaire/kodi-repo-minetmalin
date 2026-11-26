@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addons>
+<!-- MinetMalin Bingie : fork allégé de Titan Bingie Mod 2.2.3 (GPL v2) -->
+<addon id="skin.minetmalin.bingie" version="0.7.0" name="MinetMalin Bingie" provider-name="MinetMalin (d'après Titan Bingie Mod : AchillesPunks, Matke)">
+	<requires>
+		<import version="5.17.0" addon="xbmc.gui"/>
+		<import addon="xbmc.python" version="3.0.0"/>
+		<import addon="script.bingie.helper" version="1.1.2"/>
+		<import addon="script.skinshortcuts" version="2.1.0"/>
+		<import addon="resource.language.fr_fr" version="1.0.0"/>
+		<import addon="script.bingie.toolbox" version="1.0.0"/>
+		<import addon="script.bingie.widgets" version="1.0.1"/>
+        <import addon="resource.images.skinbackgrounds.titanium" version="1.0.0"/>
+        <import addon="resource.images.skinicons.wide" version="1.0.5"/>
+        <import addon="resource.images.backgroundoverlays.basic" version="1.0.0"/>
+		<import addon="resource.images.studios.coloured" version="0.0.23" />
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+	</extension>
+	<!-- Widgets locaux légers (resources/plugin.py) : plugin://skin.minetmalin.bingie/?action=nextup -->
+	<extension point="xbmc.python.pluginsource" library="resources/plugin.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="fr_FR">Skin léger, vidéo uniquement, dérivé de Titan Bingie Mod.</summary>
+		<description>Version personnelle et allégée de Titan Bingie Mod : médiathèque vidéo locale uniquement, sans contenu en ligne.</description>
+		<platform>all</platform>
+		<license>GPL v2.0</license>
+		<source>https://github.com/AchillesPunks/skin.titan.bingie.mod/ (projet d'origine)</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+		<news>0.7.0 : réglages du skin et de Kodi embarqués (langue, SMB 64 Ko). 0.6.0 : grand ménage (fenêtres, fichiers, conditions mortes, réglages). 0.5.8 : info en lecture épurée. 0.5.7 : synopsis sur 8 lignes en lecture, boutons du Spotlight. 0.5.6 : synopsis sur 5 lignes, info en lecture masquée après 5 s. 0.5.5 : ligne de temps dans l'info pendant la lecture. 0.5.4 : rangées à hauteur constante, cadre arrondi en vue paysage. 0.5.3 : accueil aéré, vues poster et paysage ancrées en bas. 0.5.2 : rangées ajustées, vue poster agrandie. 0.5.1 : vignettes d'épisode sur 2 lignes, fond en fondu. 0.5.0 : accueil façon Android TV (fanart 80 %, 2 rangées, coins arrondis, sélection mobile). 0.4.1 : icônes Material Symbols dans le menu, « Quitter ». 0.4.0 : vignettes 16:9, XML valide, polices allégées (et corrigées pour Android), interface en français, Spotlight des films non vus.</news>
+	</extension>
+</addon>
+<addon id="repository.minetmalin" name="Dépôt MinetMalin" version="1.0.0" provider-name="MinetMalin">
+	<extension point="xbmc.addon.repository" name="Dépôt MinetMalin">
+		<dir>
+			<info compressed="false">https://damien-citaire.github.io/kodi-repo-minetmalin/addons.xml</info>
+			<checksum>https://damien-citaire.github.io/kodi-repo-minetmalin/addons.xml.md5</checksum>
+			<datadir zip="true">https://damien-citaire.github.io/kodi-repo-minetmalin/</datadir>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="fr_FR">Dépôt du skin MinetMalin Bingie et de ses dépendances.</summary>
+		<description lang="fr_FR">Installe et met à jour automatiquement le skin MinetMalin Bingie.</description>
+		<platform>all</platform>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>
+<addon id="script.bingie.helper" name="Bingie Helper" version="1.1.2" provider-name="cartman.dos, matke">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+		<import addon="script.module.simplejson" version="3.17.0"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py" />
+	<extension point="xbmc.addon.metadata">
+		<language/>
+		<summary lang="en">BINGIE Helper Script</summary>
+		<description lang="en">Helper for some of BINGIE features</description>
+		<platform>all</platform>
+		<license>GPL v3.0</license>
+		<forum>https://forum.kodi.tv/showthread.php?tid=334820</forum>
+		<website></website>
+		<source>https://github.com/matke-84/script.bingie.helper/</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>
+<addon id="script.bingie.toolbox" name="Bingie Toolbox" version="1.0.0" provider-name="matke">
+    <requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
+        <import addon="script.module.simplejson" version="3.3.0"/>
+		<import addon="script.module.simplecache" version="1.0.0"/>
+    </requires>
+
+    <extension point="xbmc.python.library" library="default.py" />
+    <extension point="xbmc.python.pluginsource" library="plugin.py" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Bingie Toolbox</summary>
+        <description>Toolbox for Bingie skin.</description>
+		<assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <language></language>
+        <platform>all</platform>
+        <license>GPL v2.0</license>
+        <forum></forum>
+        <website></website>
+        <source></source>
+    </extension>
+</addon>
+<addon id="script.bingie.widgets" name="Bingie Widgets" version="1.0.1" provider-name="matke">
+    <requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
+        <import addon="script.module.simplecache" version="2.0.2"/>
+		<import addon="script.module.requests" version="2.9.1"/>
+        <import addon="script.module.infotagger" version="0.0.4" />
+    </requires>
+
+    <extension point="xbmc.python.pluginsource" library="plugin.py">
+        <provides>video</provides>
+    </extension>
+    <extension library="service.py" point="xbmc.service" start="login" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Bingie Widgets</summary>
+        <description>Widgets for Bingie skin.</description>
+		<assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <language></language>
+        <platform>all</platform>
+        <license>GPL v2.0</license>
+        <forum></forum>
+        <website></website>
+        <source></source>
+    </extension>
+</addon>
+<addon id="resource.images.moviegenreicons.custom" name="Movie Genre Icons - Custom" version="0.0.6" provider-name="MinetMalin">
+	<extension point="kodi.resource.images" compile="false" type="moviegenreicons" />
+	<requires>
+		<import addon="kodi.resource" version="1.0.0"/>
+	</requires>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en">Movie Genre Icons - Custom</summary>
+		<description lang="en">Movie Genre Icons - Custom</description>
+		<platform>all</platform>
+	</extension>
+</addon>
+<addon id="script.skin.helper.skinbackup" name="Skin Helper Service Skin Backup" version="1.0.22" provider-name="marcelveldt and others">
+	<requires>
+	    <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
+	</requires>
+    <extension point="xbmc.python.script" library="default.py" />
+	<extension library="service.py" point="xbmc.service" start="login" />
+
+	<extension point="xbmc.addon.metadata">
+		<assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+		<summary lang="en">Helper service for Kodi skins</summary>
+        <description>Helper service for Kodi skins</description>
+		<language></language>
+		<platform>all</platform>
+		<license>GPL v2.0</license>
+		<forum>http://forum.kodi.tv/showthread.php?tid=235676</forum>
+		<website></website>
+		<source>https://github.com/kodi-community-addons/script.skin.helper.skinbackup</source>
+	</extension>
+</addon>
+</addons>
