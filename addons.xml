@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
 <!-- MinetMalin Bingie : fork allégé de Titan Bingie Mod 2.2.3 (GPL v2) -->
-<addon id="skin.minetmalin.bingie" version="1.2.0" name="MinetMalin Bingie" provider-name="MinetMalin (d'après Titan Bingie Mod : AchillesPunks, Matke)">
+<addon id="skin.minetmalin.bingie" version="1.2.1" name="MinetMalin Bingie" provider-name="MinetMalin (d'après Titan Bingie Mod : AchillesPunks, Matke)">
 	<requires>
 		<import version="5.17.0" addon="xbmc.gui"/>
 		<import addon="xbmc.python" version="3.0.0"/>
